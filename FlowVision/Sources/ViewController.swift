@@ -251,6 +251,13 @@ class PublicVar{
     var HandledFileExtensions: [String] = []
     var HandledSearchExtensions: [String] = []
 
+    // 实际显示的类型：在“显示”菜单中隐藏的视频或图像也计算在内
+    // What is really shown: videos or images hidden in the View menu count as well
+    var shownMedia: MediaFilter {
+        guard mediaFilter == .all, !isShowAllTypeFile, isShowImageFile != isShowVideoFile else { return mediaFilter }
+        return isShowImageFile ? .photos : .videos
+    }
+
     func setFileExtensions(){
         HandledImageAndRawExtensions = []
         let showsPhotos = mediaFilter != .videos

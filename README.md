@@ -11,6 +11,7 @@ FolderVision is a modified version of [FlowVision](https://github.com/netdcy/Flo
  - Share without personal data: before sharing you choose what to erase (location, date, camera, description, or everything). That happens in a copy, the original does not change.
  - Rate photos with the number keys: 1 to 5 sets the stars, 0 clears them, with or without Shift, also on AZERTY keyboards. The window size commands moved to Control+1 to 5.
  - The left and right arrow keys always go to the previous or next item, also from a video. Shift with an arrow key skips within the video.
+ - "Check for Updates…" in the FolderVision menu installs the latest release from GitHub. The app only connects when you choose this, never by itself.
  - Separate app name and bundle identifier, so it can be installed next to FlowVision.
 
 The original README follows.
@@ -51,7 +52,7 @@ The original README follows.
 ### Privacy and Security
 
  - Open source
- - No Internet connection
+ - No Internet connection (in FolderVision only when you check for updates)
 
 ### Homebrew Install
 

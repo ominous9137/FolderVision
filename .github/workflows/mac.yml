@@ -73,6 +73,14 @@ jobs:
           python3 Tests/run_batch_rename_regression.py
           python3 Tests/run_detail_list_regression.py
           python3 Tests/run_shared_copy_regression.py
+          python3 Tests/run_update_regression.py
+
+      # The updater in the app compares this version with the latest release
+      - name: Set the version
+        run: |
+          version="$(TZ=Europe/Brussels date +%Y.%m.%d)-$GITHUB_RUN_NUMBER"
+          /usr/libexec/PlistBuddy -c "Add :FolderVisionRelease string $version" FlowVision/FlowVision/Info.plist
+          echo "VERSION=$version" >> "$GITHUB_ENV"
 
       - name: Build
         run: |
@@ -87,12 +95,12 @@ jobs:
           app=DerivedData/Build/Products/Release/FolderVision.app
           codesign --verify --deep --strict "$app"
           lipo "$app/Contents/MacOS/FolderVision" -verify_arch arm64 x86_64
-          version="$(TZ=Europe/Brussels date +%Y.%m.%d)-$GITHUB_RUN_NUMBER"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :FolderVisionRelease' "$app/Contents/Info.plist")" = "$VERSION"
           mkdir -p package/FolderVision release
           ditto "$app" package/FolderVision/FolderVision.app
           cp FlowVision/LICENSE package/FolderVision/
-          ditto -c -k --norsrc --noextattr --keepParent package/FolderVision "release/FolderVision-mac-$version.zip"
-          echo "version=$version" >> "$GITHUB_OUTPUT"
+          ditto -c -k --norsrc --noextattr --keepParent package/FolderVision "release/FolderVision-mac-$VERSION.zip"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
