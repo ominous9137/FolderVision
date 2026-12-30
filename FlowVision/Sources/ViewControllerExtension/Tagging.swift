@@ -198,6 +198,8 @@ extension ViewController {
     func clearAllMediaFilters() {
         publicVar.mediaFilter = .all
         publicVar.setFileExtensions()
+        publicVar.dateFilter = nil
+        endRecursiveForDate()
         handleClearTagsAndRatingFilter()
         publicVar.updateToolbar()
     }

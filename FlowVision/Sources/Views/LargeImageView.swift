@@ -2401,10 +2401,9 @@ class LargeImageView: NSView {
     
     @objc func actShare(_ sender: NSMenuItem) {
         guard let fileUrl = URL(string: file.path) else { return }
-        let sharingServicePicker = NSSharingServicePicker(items: [fileUrl])
         let centerPoint = NSPoint(x: self.bounds.midX, y: self.bounds.midY)
         let rect = NSRect(origin: NSPoint(x: centerPoint.x - 5, y: centerPoint.y - 5), size: NSSize(width: 10, height: 10))
-        sharingServicePicker.show(relativeTo: rect, of: self, preferredEdge: .maxX)
+        getViewController(self)?.shareFiles([fileUrl], relativeTo: rect, of: self)
     }
     
     func prepareForDeinit() {

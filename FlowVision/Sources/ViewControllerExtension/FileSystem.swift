@@ -350,6 +350,12 @@ extension ViewController {
             }
         }
 
+        // 过滤拍摄日期
+        // Filter the date taken
+        if let dateFilter = publicVar.dateFilter {
+            contents = filterByDate(contents, dateFilter)
+        }
+
         // 过滤评级
         // Filter rating
         if !publicVar.ratingFilters.isEmpty {
@@ -1106,7 +1112,7 @@ extension ViewController {
         fileDB.lock()
         let curFolder = fileDB.curFolder
         fileDB.unlock()
-        if curFolder.hasPrefix("file:///VirtualFinderTagsFolder") || !publicVar.finderTagFilters.isEmpty || !publicVar.ratingFilters.isEmpty {
+        if curFolder.hasPrefix("file:///VirtualFinderTagsFolder") || !publicVar.finderTagFilters.isEmpty || !publicVar.ratingFilters.isEmpty || publicVar.dateFilter != nil {
             if rawdirection == .left || rawdirection == .up_left || rawdirection == .down_left
                 || rawdirection == .right || rawdirection == .up_right || rawdirection == .down_right {
                 return
@@ -1226,6 +1232,8 @@ extension ViewController {
                 publicVar.isFinderTagFilterModeAnd = false
                 publicVar.ratingFilters.removeAll()
                 publicVar.isRatingFilterReversed = false
+                publicVar.dateFilter = nil
+                publicVar.isRecursiveForDate = false
             }
             // 重置自动播放可见视频
             // Reset auto-play visible video

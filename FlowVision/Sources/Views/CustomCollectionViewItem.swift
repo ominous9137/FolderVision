@@ -1679,9 +1679,7 @@ class CustomCollectionViewItem: NSCollectionViewItem {
     
     @objc func actShare(_ sender: NSMenuItem) {
         guard let viewController = getViewController(collectionView) else { return }
-        let urls = viewController.getSelectedURLs()
-        let sharingServicePicker = NSSharingServicePicker(items: urls)
-        sharingServicePicker.show(relativeTo: view.bounds, of: self.view, preferredEdge: .maxX)
+        viewController.shareFiles(viewController.getSelectedURLs(), relativeTo: view.bounds, of: view)
     }
 
 }
