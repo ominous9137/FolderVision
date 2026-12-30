@@ -141,10 +141,12 @@ enum SharedCopy {
         }
         guard let source = CGImageSourceCreateWithData(clean as CFData, nil), let type = CGImageSourceGetType(source),
               let destination = CGImageDestinationCreateWithURL(target as CFURL, type, 1, nil) else { throw SharedCopyError("Cannot write the copy") }
+        // PNG只以XMP保存这些信息；其中也只有要保留的部分
+        // A PNG holds this data as XMP only, which then contains nothing but what may stay
         let options: [CFString: Any] = [
             kCGImageDestinationMetadata: wanted,
             kCGImageDestinationMergeMetadata: false,
-            kCGImageMetadataShouldExcludeXMP: true,
+            kCGImageMetadataShouldExcludeXMP: type as String != "public.png",
         ]
         guard CGImageDestinationCopyImageSource(destination, source, options as CFDictionary, nil) else { throw SharedCopyError("Cannot write the copy") }
     }

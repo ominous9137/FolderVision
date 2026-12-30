@@ -91,7 +91,9 @@ final class MediaDateReader {
     // 文件的修改日期和大小
     // The modification date and size of the file
     private func state(of url: URL) -> (modified: Date, size: Int, oldest: Date) {
-        let values = try? url.resourceValues(forKeys: [.contentModificationDateKey, .creationDateKey, .fileSizeKey])
+        // 新建URL，避免使用旧URL中缓存的属性
+        // A new URL, because an existing one can hold outdated values
+        let values = try? URL(fileURLWithPath: url.path).resourceValues(forKeys: [.contentModificationDateKey, .creationDateKey, .fileSizeKey])
         let modified = values?.contentModificationDate ?? .distantPast
         return (modified, values?.fileSize ?? 0, min(modified, values?.creationDate ?? modified))
     }
