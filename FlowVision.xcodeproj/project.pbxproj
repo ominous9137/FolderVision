@@ -21,6 +21,7 @@
 		F7A1C0042F5A000200E7D164 /* SidebarFavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C0032F5A000200E7D164 /* SidebarFavoritesView.swift */; };
 		F7A1C00E2F5A000700E7D164 /* DetailListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C00D2F5A000700E7D164 /* DetailListView.swift */; };
 		F7A1C1062F5A000900E7D164 /* ShareCopyDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C1052F5A000900E7D164 /* ShareCopyDialog.swift */; };
+		F7A1C1162F5A000900E7D164 /* SlideshowWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C1152F5A000900E7D164 /* SlideshowWindow.swift */; };
 		F7A1C0082F5A000400E7D164 /* BatchRenameWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C0072F5A000400E7D164 /* BatchRenameWindowController.swift */; };
 		F73865D92C37BBCB00837FE4 /* GlobalVariable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73865D82C37BBCB00837FE4 /* GlobalVariable.swift */; };
 		F73865DB2C37BC1500837FE4 /* RefCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73865DA2C37BC1500837FE4 /* RefCode.swift */; };
@@ -97,6 +98,7 @@
 		F7FAE1012F6BA00000FAE101 /* FileInfoWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7FAE1002F6BA00000FAE100 /* FileInfoWindow.swift */; };
 		F7FED5F32F7D0B1100E35164 /* Tagging.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7FED5F22F7D0B0E00E35164 /* Tagging.swift */; };
 		F7A1C1082F5A000900E7D164 /* DateFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C1072F5A000900E7D164 /* DateFilter.swift */; };
+		F7A1C1182F5A000900E7D164 /* Slideshow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C1172F5A000900E7D164 /* Slideshow.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -147,6 +149,7 @@
 		F7A1C0032F5A000200E7D164 /* SidebarFavoritesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarFavoritesView.swift; sourceTree = "<group>"; };
 		F7A1C00D2F5A000700E7D164 /* DetailListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailListView.swift; sourceTree = "<group>"; };
 		F7A1C1052F5A000900E7D164 /* ShareCopyDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCopyDialog.swift; sourceTree = "<group>"; };
+		F7A1C1152F5A000900E7D164 /* SlideshowWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlideshowWindow.swift; sourceTree = "<group>"; };
 		F7A1C0072F5A000400E7D164 /* BatchRenameWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatchRenameWindowController.swift; sourceTree = "<group>"; };
 		F73865D82C37BBCB00837FE4 /* GlobalVariable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalVariable.swift; sourceTree = "<group>"; };
 		F73865DA2C37BC1500837FE4 /* RefCode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefCode.swift; sourceTree = "<group>"; };
@@ -229,6 +232,7 @@
 		F7FAE1002F6BA00000FAE100 /* FileInfoWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileInfoWindow.swift; sourceTree = "<group>"; };
 		F7FED5F22F7D0B0E00E35164 /* Tagging.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tagging.swift; sourceTree = "<group>"; };
 		F7A1C1072F5A000900E7D164 /* DateFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateFilter.swift; sourceTree = "<group>"; };
+		F7A1C1172F5A000900E7D164 /* Slideshow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Slideshow.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -284,6 +288,7 @@
 				F7A1C0032F5A000200E7D164 /* SidebarFavoritesView.swift */,
 				F7A1C00D2F5A000700E7D164 /* DetailListView.swift */,
 				F7A1C1052F5A000900E7D164 /* ShareCopyDialog.swift */,
+				F7A1C1152F5A000900E7D164 /* SlideshowWindow.swift */,
 				F7A1C0072F5A000400E7D164 /* BatchRenameWindowController.swift */,
 				F71DCEB82BD425D6006E5B1E /* CustomOutlineViewManager.swift */,
 				F7AC30042D37E25800F48AEF /* CustomPathControl.swift */,
@@ -362,6 +367,7 @@
 				FA0000022F00000100000003 /* SplitPane.swift */,
 				F7FED5F22F7D0B0E00E35164 /* Tagging.swift */,
 				F7A1C1072F5A000900E7D164 /* DateFilter.swift */,
+				F7A1C1172F5A000900E7D164 /* Slideshow.swift */,
 				F74D554D2F0E459600C9AB85 /* WindowManagement.swift */,
 			);
 			path = ViewControllerExtension;
@@ -537,6 +543,7 @@
 				F74D55522F0E46D200C9AB85 /* Search.swift in Sources */,
 				F7FED5F32F7D0B1100E35164 /* Tagging.swift in Sources */,
 				F7A1C1082F5A000900E7D164 /* DateFilter.swift in Sources */,
+				F7A1C1182F5A000900E7D164 /* Slideshow.swift in Sources */,
 				F74D55542F0E47D700C9AB85 /* MemoryManagement.swift in Sources */,
 				F76F6A652F5B15B700D798DC /* ProgressBar.swift in Sources */,
 				F7AAA8BD2D9BD1F2007CE330 /* VideoProcess.swift in Sources */,
@@ -557,6 +564,7 @@
 				F7A1C0042F5A000200E7D164 /* SidebarFavoritesView.swift in Sources */,
 				F7A1C00E2F5A000700E7D164 /* DetailListView.swift in Sources */,
 				F7A1C1062F5A000900E7D164 /* ShareCopyDialog.swift in Sources */,
+				F7A1C1162F5A000900E7D164 /* SlideshowWindow.swift in Sources */,
 				F7A1C0082F5A000400E7D164 /* BatchRenameWindowController.swift in Sources */,
 				F72B1E762F713DA80056B19F /* TaggingSettingsViewController.swift in Sources */,
 				F73865E42C37C11B00837FE4 /* ImageProcess.swift in Sources */,

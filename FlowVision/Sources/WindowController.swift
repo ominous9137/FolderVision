@@ -367,6 +367,7 @@ extension NSToolbarItem.Identifier {
     static let isTagFilterOn = NSToolbarItem.Identifier("com.example.isTagFilterOn")
     static let isRatingFilterOn = NSToolbarItem.Identifier("com.example.isRatingFilterOn")
     static let isAutoPlayVisibleVideo = NSToolbarItem.Identifier("com.example.isAutoPlayVisibleVideo")
+    static let slideshow = NSToolbarItem.Identifier("com.example.slideshow")
     static let isEnableHDR = NSToolbarItem.Identifier("com.example.isEnableHDR")
 }
 
@@ -438,6 +439,8 @@ extension WindowController: NSToolbarDelegate {
             }
         }
         
+        identifiers.append(.slideshow)
+
         if #available(macOS 26.0, *), SDK_VERSION >= 26 {
             identifiers.append(.space)
         }else{
@@ -981,6 +984,15 @@ extension WindowController: NSToolbarDelegate {
             toolbarItem.paletteLabel = NSLocalizedString("More", comment: "更多")
             toolbarItem.visibilityPriority = .high
             
+        case .slideshow:
+            let button = NSButton(title: "", image: NSImage(systemSymbolName: "play.rectangle", accessibilityDescription: "")!, target: self, action: #selector(startSlideshow(_:)))
+            setButtonStyle(button)
+            button.toolTip = NSLocalizedString("Slideshow", comment: "幻灯片放映")
+            toolbarItem.view = button
+            toolbarItem.label = NSLocalizedString("Slideshow", comment: "幻灯片放映")
+            toolbarItem.paletteLabel = NSLocalizedString("Slideshow", comment: "幻灯片放映")
+            toolbarItem.visibilityPriority = .high
+
         case .splitView:
             let isSplit = paneContainer?.isSplit ?? false
             let symbol = isSplit ? "rectangle.split.2x1.fill" : "rectangle.split.2x1"
@@ -1982,12 +1994,7 @@ extension WindowController: NSToolbarDelegate {
         let autoScroll = menu.addItem(withTitle: autoScrollMenuText, action: #selector(toggleAutoScroll), keyEquivalent: "")
         autoScroll.isEnabled = !viewController.publicVar.isInLargeView
         
-        var autoPlayMenuText = NSLocalizedString("Enable Automatic Play", comment: "启用自动播放")
-        if viewController.autoPlayTimer != nil {
-            autoPlayMenuText = NSLocalizedString("Disable Automatic Play", comment: "停止自动播放")
-        }
-        let autoPlay = menu.addItem(withTitle: autoPlayMenuText, action: #selector(toggleAutoPlay), keyEquivalent: "")
-        autoPlay.isEnabled = viewController.publicVar.isInLargeView && viewController.largeImageView.file.type == .image
+        menu.addItem(withTitle: NSLocalizedString("Slideshow", comment: "幻灯片放映"), action: #selector(startSlideshow), keyEquivalent: "")
 
         menu.addItem(NSMenuItem.separator())
         
@@ -2302,9 +2309,9 @@ extension WindowController: NSToolbarDelegate {
         viewController.toggleAutoScroll()
     }
     
-    @objc func toggleAutoPlay(_ sender: NSMenuItem){
+    @objc func startSlideshow(_ sender: Any?){
         guard let viewController = mainViewController else {return}
-        viewController.toggleAutoPlay()
+        viewController.startSlideshow()
     }
     
     @objc func toggleAutoPlayVisibleVideo(_ sender: NSMenuItem){
