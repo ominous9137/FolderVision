@@ -7,6 +7,8 @@ FolderVision is a modified version of [FlowVision](https://github.com/netdcy/Flo
  - Batch rename: select several files and choose "Batch Rename…" to build names from dates, text, sequence numbers and metadata, with a preview, presets and undo.
  - Detail view: a list with columns that can be shown or hidden, such as duration, dimensions, resolution and aspect ratio.
  - Filter button in the toolbar: only photos, only videos, or only files with a minimum star rating, in one folder or including all subfolders.
+ - Search by date in the same menu: a day, month, year or period, and "On This Day" for the same day in earlier years, subfolders included.
+ - Share without personal data: before sharing you choose what to erase (location, date, camera, description, or everything). That happens in a copy, the original does not change.
  - Rate photos with the number keys: 1 to 5 sets the stars, 0 clears them, with or without Shift, also on AZERTY keyboards. The window size commands moved to Control+1 to 5.
  - The left and right arrow keys always go to the previous or next item, also from a video. Shift with an arrow key skips within the video.
  - Separate app name and bundle identifier, so it can be installed next to FlowVision.

@@ -733,6 +733,9 @@ extension WindowController: NSToolbarDelegate {
             } else if !viewController.publicVar.ratingFilters.isEmpty {
                 titleParts.append("★")
             }
+            if let date = viewController.dateFilterTitle {
+                titleParts.append(date)
+            }
             let symbolName = titleParts.isEmpty ? "line.3.horizontal.decrease.circle" : "line.3.horizontal.decrease.circle.fill"
             let button = NSButton(title: titleParts.joined(separator: " "), image: NSImage(systemSymbolName: symbolName, accessibilityDescription: "")!, target: self, action: #selector(showMediaFilterMenu(_:)))
             setButtonStyle(button)
@@ -1482,6 +1485,23 @@ extension WindowController: NSToolbarDelegate {
 
         menu.addItem(NSMenuItem.separator())
 
+        let onThisDayItem = menu.addItem(withTitle: NSLocalizedString("On This Day", comment: "往年今日"), action: #selector(actToggleOnThisDay(_:)), keyEquivalent: "")
+        onThisDayItem.target = self
+        onThisDayItem.state = publicVar.dateFilter?.isOnThisDay == true ? .on : .off
+
+        let hasDate = publicVar.dateFilter != nil && publicVar.dateFilter?.isOnThisDay != true
+        let dateTitle = NSLocalizedString("Date", comment: "日期") + (hasDate ? ": " + (viewController.dateFilterTitle ?? "") : "") + "…"
+        let dateItem = menu.addItem(withTitle: dateTitle, action: #selector(actChooseDate(_:)), keyEquivalent: "")
+        dateItem.target = self
+        dateItem.state = hasDate ? .on : .off
+
+        if publicVar.dateFilter != nil {
+            let anyDateItem = menu.addItem(withTitle: NSLocalizedString("Any Date", comment: "任意日期"), action: #selector(actClearDate(_:)), keyEquivalent: "")
+            anyDateItem.target = self
+        }
+
+        menu.addItem(NSMenuItem.separator())
+
         // 即递归模式：筛选结果包含所有子目录中的文件
         // This is recursive mode: the filter then covers the files in all subfolders
         let subfoldersItem = menu.addItem(withTitle: NSLocalizedString("Include Subfolders", comment: "包含子目录"), action: #selector(actToggleIncludeSubfolders(_:)), keyEquivalent: "r")
@@ -1495,7 +1515,7 @@ extension WindowController: NSToolbarDelegate {
 
         let clearItem = menu.addItem(withTitle: NSLocalizedString("Clear All Filters", comment: "清除所有过滤条件"), action: #selector(actClearAllMediaFilters(_:)), keyEquivalent: "")
         clearItem.target = self
-        clearItem.isEnabled = publicVar.mediaFilter != .all || !publicVar.ratingFilters.isEmpty || !publicVar.finderTagFilters.isEmpty
+        clearItem.isEnabled = publicVar.mediaFilter != .all || !publicVar.ratingFilters.isEmpty || !publicVar.finderTagFilters.isEmpty || publicVar.dateFilter != nil
 
         if let button = sender as? NSButton {
             menu.popUp(positioning: nil, at: NSPoint(x: 0, y: button.bounds.height + 5), in: button)
@@ -1511,6 +1531,18 @@ extension WindowController: NSToolbarDelegate {
 
     @objc func actSetMinimumRating(_ sender: NSMenuItem) {
         mainViewController?.setMinimumRatingFilter(sender.tag == 0 ? nil : sender.tag)
+    }
+
+    @objc func actToggleOnThisDay(_ sender: NSMenuItem) {
+        mainViewController?.toggleOnThisDay()
+    }
+
+    @objc func actChooseDate(_ sender: NSMenuItem) {
+        mainViewController?.chooseDateFilter()
+    }
+
+    @objc func actClearDate(_ sender: NSMenuItem) {
+        mainViewController?.setDateFilter(nil)
     }
 
     @objc func actToggleIncludeSubfolders(_ sender: NSMenuItem) {

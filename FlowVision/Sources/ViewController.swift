@@ -168,6 +168,8 @@ class PublicVar{
     var isFinderTagFilterModeAnd: Bool = false
     var ratingFilters: Set<Int> = []
     var isRatingFilterReversed: Bool = false
+    var dateFilter: MediaDateFilter?
+    var isRecursiveForDate: Bool = false
 
     // 可一键切换的配置
     // Configuration that can be switched with one key

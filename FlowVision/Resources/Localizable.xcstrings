@@ -2136,6 +2136,23 @@
         }
       }
     },
+    "Any Date" : {
+      "comment" : "任意日期",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Any Date"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elke datum"
+          }
+        }
+      }
+    },
     "Any Rating" : {
       "comment" : "任意评级",
       "localizations" : {
@@ -4785,6 +4802,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "邊框厚度"
+          }
+        }
+      }
+    },
+    "Camera and Settings" : {
+      "comment" : "相机和参数",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera and Settings"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera en instellingen"
           }
         }
       }
@@ -8276,6 +8310,23 @@
         }
       }
     },
+    "Date" : {
+      "comment" : "日期",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datum"
+          }
+        }
+      }
+    },
     "Date Added" : {
       "comment" : "添加日期",
       "localizations" : {
@@ -8379,6 +8430,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "加入日期"
+          }
+        }
+      }
+    },
+    "Date and Time" : {
+      "comment" : "日期和时间",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date and Time"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datum en tijd"
           }
         }
       }
@@ -8948,6 +9016,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Demo"
+          }
+        }
+      }
+    },
+    "Description, Author and Copyright" : {
+      "comment" : "描述、作者和版权",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description, Author and Copyright"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beschrijving, maker en copyright"
           }
         }
       }
@@ -11036,6 +11121,23 @@
         }
       }
     },
+    "Erase Everything" : {
+      "comment" : "全部清除",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erase Everything"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles verwijderen"
+          }
+        }
+      }
+    },
     "Eraser" : {
       "comment" : "橡皮擦",
       "localizations" : {
@@ -11139,6 +11241,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "橡皮擦"
+          }
+        }
+      }
+    },
+    "Erasing data..." : {
+      "comment" : "正在清除信息...",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erasing data..."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gegevens wissen..."
           }
         }
       }
@@ -17289,6 +17408,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "跟隨目前的目錄"
+          }
+        }
+      }
+    },
+    "From … to …" : {
+      "comment" : "从…到…",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From … to …"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Van … tot …"
           }
         }
       }
@@ -25050,6 +25186,40 @@
         }
       }
     },
+    "On This Day" : {
+      "comment" : "往年今日",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On This Day"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Op deze dag"
+          }
+        }
+      }
+    },
+    "One Day" : {
+      "comment" : "某一天",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One Day"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eén dag"
+          }
+        }
+      }
+    },
     "Only images can be edited" : {
       "comment" : "只有图片才能编辑",
       "localizations" : {
@@ -29483,6 +29653,23 @@
         }
       }
     },
+    "Reading dates..." : {
+      "comment" : "正在读取日期...",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading dates..."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datums lezen..."
+          }
+        }
+      }
+    },
     "Readme..." : {
       "comment" : "说明...",
       "localizations" : {
@@ -33629,6 +33816,23 @@
         }
       }
     },
+    "Search" : {
+      "comment" : "搜索",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoeken"
+          }
+        }
+      }
+    },
     "search-help" : {
       "comment" : "关于搜索的说明",
       "localizations" : {
@@ -34515,6 +34719,108 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "設定..."
+          }
+        }
+      }
+    },
+    "share-failed" : {
+      "comment" : "以下文件未分享，因为无法清除其信息",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These files are not shared, because their data could not be erased"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze bestanden zijn niet gedeeld, omdat de gegevens er niet uit konden"
+          }
+        }
+      }
+    },
+    "share-note-converted" : {
+      "comment" : "HEIC、RAW等格式以JPG分享。",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HEIC and RAW are shared as JPG."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HEIC en RAW worden als JPG gedeeld."
+          }
+        }
+      }
+    },
+    "share-note-copy" : {
+      "comment" : "分享的是副本，原文件不变。评级和其他信息也会清除。",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You share a copy, the original does not change. Stars and other extra data are erased too."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je deelt een kopie, het origineel verandert niet. Sterren en andere extra gegevens gaan er ook uit."
+          }
+        }
+      }
+    },
+    "share-note-name" : {
+      "comment" : "副本使用中性文件名，因为文件名里常有日期。",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The copy gets a neutral name, because a file name often holds a date."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De kopie krijgt een neutrale naam, want in een bestandsnaam staat vaak een datum."
+          }
+        }
+      }
+    },
+    "share-note-original" : {
+      "comment" : "文件按原样分享，包含全部信息。",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You share the files as they are, with all their data."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je deelt de bestanden zoals ze zijn, met alle gegevens erin."
+          }
+        }
+      }
+    },
+    "share-note-video" : {
+      "comment" : "视频的信息总是全部清除。",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All data of a video is always erased."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uit video's gaan altijd alle gegevens."
           }
         }
       }
@@ -43784,6 +44090,23 @@
         }
       }
     },
+    "up to and including" : {
+      "comment" : "到（包含）",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "up to and including"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tot en met"
+          }
+        }
+      }
+    },
     "up-folder" : {
       "comment" : "上层文件夹",
       "localizations" : {
@@ -47058,6 +47381,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "瀑布流檢視"
+          }
+        }
+      }
+    },
+    "What do you want to erase before sharing?" : {
+      "comment" : "分享前要清除哪些信息？",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What do you want to erase before sharing?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welke gegevens wil je eerst wissen?"
+          }
+        }
+      }
+    },
+    "Which date are you looking for?" : {
+      "comment" : "要查找哪个日期？",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which date are you looking for?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welke datum zoek je?"
+          }
+        }
+      }
+    },
+    "Whole Month" : {
+      "comment" : "整月",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whole Month"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hele maand"
+          }
+        }
+      }
+    },
+    "Whole Year" : {
+      "comment" : "整年",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whole Year"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heel jaar"
           }
         }
       }

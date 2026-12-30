@@ -1,4 +1,4 @@
-# Builds the Mac app after every code change on main. The app can be downloaded
+# Builds the Mac app after every code change on main and in every pull request. The app can be downloaded
 # from the run page for 30 days. "Run workflow" on the Actions tab builds as well
 # and publishes the result as a release.
 name: Mac app
@@ -6,6 +6,13 @@ name: Mac app
 on:
   push:
     branches: [main]
+    paths:
+      - "FlowVision/**"
+      - "FlowVision.xcodeproj/**"
+      - "Base.xcconfig"
+      - "Tests/**"
+      - ".github/workflows/mac.yml"
+  pull_request:
     paths:
       - "FlowVision/**"
       - "FlowVision.xcodeproj/**"
@@ -24,7 +31,7 @@ permissions:
 
 concurrency:
   group: mac-${{ github.ref }}-${{ github.event_name }}
-  cancel-in-progress: ${{ github.event_name == 'push' }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 
 env:
   # The project expects these next to its own folder
@@ -65,6 +72,7 @@ jobs:
         run: |
           python3 Tests/run_batch_rename_regression.py
           python3 Tests/run_detail_list_regression.py
+          python3 Tests/run_shared_copy_regression.py
 
       - name: Build
         run: |

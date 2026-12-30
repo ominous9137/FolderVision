@@ -119,6 +119,7 @@ extension ViewController {
     
     func toggleRecursiveMode(){
         publicVar.isRecursiveMode.toggle()
+        publicVar.isRecursiveForDate = false
         var showText = NSLocalizedString("Exit Recursive Mode", comment: "退出递归模式")
         if publicVar.isRecursiveMode {
             showText = NSLocalizedString("Enable Recursive Mode", comment: "开启递归模式")
