@@ -172,6 +172,7 @@ extension ViewController {
         publicVar.isShowImageFile.toggle()
         UserDefaults.standard.set(publicVar.isShowImageFile, forKey: "isShowImageFile")
         publicVar.setFileExtensions()
+        publicVar.updateToolbar()
         refreshCollectionView(needLoadThumbPriority: true)
     }
     
@@ -186,6 +187,7 @@ extension ViewController {
         publicVar.isShowVideoFile.toggle()
         UserDefaults.standard.set(publicVar.isShowVideoFile, forKey: "isShowVideoFile")
         publicVar.setFileExtensions()
+        publicVar.updateToolbar()
         refreshCollectionView(needLoadThumbPriority: true)
     }
 

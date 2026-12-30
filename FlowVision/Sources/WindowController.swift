@@ -723,7 +723,7 @@ extension WindowController: NSToolbarDelegate {
 
         case .mediaFilter:
             var titleParts: [String] = []
-            switch viewController.publicVar.mediaFilter {
+            switch viewController.publicVar.shownMedia {
             case .all: break
             case .photos: titleParts.append(NSLocalizedString("Photos", comment: "照片"))
             case .videos: titleParts.append(NSLocalizedString("Videos", comment: "视频"))
@@ -1463,7 +1463,7 @@ extension WindowController: NSToolbarDelegate {
             let item = menu.addItem(withTitle: title, action: #selector(actSetMediaFilter(_:)), keyEquivalent: "")
             item.target = self
             item.tag = filter.rawValue
-            item.state = publicVar.mediaFilter == filter ? .on : .off
+            item.state = publicVar.shownMedia == filter ? .on : .off
         }
 
         menu.addItem(NSMenuItem.separator())
@@ -1515,7 +1515,7 @@ extension WindowController: NSToolbarDelegate {
 
         let clearItem = menu.addItem(withTitle: NSLocalizedString("Clear All Filters", comment: "清除所有过滤条件"), action: #selector(actClearAllMediaFilters(_:)), keyEquivalent: "")
         clearItem.target = self
-        clearItem.isEnabled = publicVar.mediaFilter != .all || !publicVar.ratingFilters.isEmpty || !publicVar.finderTagFilters.isEmpty || publicVar.dateFilter != nil
+        clearItem.isEnabled = publicVar.shownMedia != .all || !publicVar.ratingFilters.isEmpty || !publicVar.finderTagFilters.isEmpty || publicVar.dateFilter != nil
 
         if let button = sender as? NSButton {
             menu.popUp(positioning: nil, at: NSPoint(x: 0, y: button.bounds.height + 5), in: button)

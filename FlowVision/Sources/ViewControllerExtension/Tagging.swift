@@ -171,11 +171,22 @@ extension ViewController {
     // 仅照片或仅视频
     // Photos only or videos only
     func setMediaFilter(_ filter: MediaFilter) {
-        guard publicVar.mediaFilter != filter else { return }
+        guard publicVar.mediaFilter != filter || publicVar.shownMedia != filter else { return }
         publicVar.mediaFilter = filter
+        if filter == .all { showPhotosAndVideos() }
         publicVar.setFileExtensions()
         publicVar.updateToolbar()
         refreshCollectionView(needLoadThumbPriority: true)
+    }
+
+    // “照片和视频”必须两者都显示，即使之前在“显示”菜单中隐藏了其中一种
+    // "Photos and Videos" has to show both, also when one of them was hidden in the View menu before
+    private func showPhotosAndVideos() {
+        guard publicVar.shownMedia != .all else { return }
+        publicVar.isShowImageFile = true
+        publicVar.isShowVideoFile = true
+        UserDefaults.standard.set(true, forKey: "isShowImageFile")
+        UserDefaults.standard.set(true, forKey: "isShowVideoFile")
     }
 
     // 当前评级筛选对应的最低星级；其它组合返回nil
@@ -197,6 +208,7 @@ extension ViewController {
 
     func clearAllMediaFilters() {
         publicVar.mediaFilter = .all
+        showPhotosAndVideos()
         publicVar.setFileExtensions()
         publicVar.dateFilter = nil
         endRecursiveForDate()
