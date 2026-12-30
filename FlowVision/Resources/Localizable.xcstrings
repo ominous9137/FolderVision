@@ -266,6 +266,23 @@
         }
       }
     },
+    "A new version is available" : {
+      "comment" : "有新版本",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A new version is available"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er is een nieuwe versie"
+          }
+        }
+      }
+    },
     "A preset with the same name is replaced." : {
       "comment" : "同名预设将被替换",
       "localizations" : {
@@ -5820,6 +5837,23 @@
         }
       }
     },
+    "Check for Updates…" : {
+      "comment" : "检查更新…",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check for Updates…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoek naar updates…"
+          }
+        }
+      }
+    },
     "Choose a destination folder first." : {
       "comment" : "请先选择目标文件夹",
       "localizations" : {
@@ -9726,6 +9760,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "您要用正在貼上的檔案取代它嗎？"
+          }
+        }
+      }
+    },
+    "Downloading update..." : {
+      "comment" : "正在下载更新...",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloading update..."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update downloaden..."
           }
         }
       }
@@ -19778,6 +19829,23 @@
         }
       }
     },
+    "Install and Restart" : {
+      "comment" : "安装并重新启动",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install and Restart"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installeer en herstart"
+          }
+        }
+      }
+    },
     "Invalid current path" : {
       "comment" : "当前路径无效",
       "localizations" : {
@@ -20253,6 +20321,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Soort"
+          }
+        }
+      }
+    },
+    "Later" : {
+      "comment" : "以后",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Later"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Later"
           }
         }
       }
@@ -25430,6 +25515,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "開啟"
+          }
+        }
+      }
+    },
+    "Open Download Page" : {
+      "comment" : "打开下载页面",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Download Page"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open downloadpagina"
           }
         }
       }
@@ -43166,6 +43268,40 @@
         }
       }
     },
+    "The update could not be installed" : {
+      "comment" : "无法安装更新",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The update could not be installed"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De update kon niet geïnstalleerd worden"
+          }
+        }
+      }
+    },
+    "The update is installed" : {
+      "comment" : "更新已安装",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The update is installed"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De update is geïnstalleerd"
+          }
+        }
+      }
+    },
     "These files could not be put back:" : {
       "comment" : "以下文件无法恢复",
       "localizations" : {
@@ -44210,6 +44346,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "上層資料夾"
+          }
+        }
+      }
+    },
+    "update-move" : {
+      "comment" : "请先将FolderVision移到“应用程序”文件夹并从那里打开。",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First move FolderVision to the Applications folder and open it there."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zet FolderVision eerst in de map Apps en open de app van daaruit."
+          }
+        }
+      }
+    },
+    "update-offer" : {
+      "comment" : "版本%@。安装后应用会重新启动。",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@. FolderVision restarts after the installation."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versie %@. FolderVision start opnieuw na de installatie."
+          }
+        }
+      }
+    },
+    "update-restart" : {
+      "comment" : "请退出并重新打开FolderVision。",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quit FolderVision and open it again."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sluit FolderVision en open de app opnieuw."
           }
         }
       }
@@ -47787,6 +47974,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "您即將一次開啟 %d 個視窗，確定要繼續嗎？"
+          }
+        }
+      }
+    },
+    "You have the latest version" : {
+      "comment" : "已是最新版本",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have the latest version"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je hebt de nieuwste versie"
           }
         }
       }

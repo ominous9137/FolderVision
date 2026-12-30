@@ -32,6 +32,8 @@
 		F7A1C00C2F5A000600E7D164 /* DetailListFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C00B2F5A000600E7D164 /* DetailListFormat.swift */; };
 		F7A1C1042F5A000900E7D164 /* SharedCopy.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C1032F5A000900E7D164 /* SharedCopy.swift */; };
 		F7A1C1022F5A000900E7D164 /* MediaDate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C1012F5A000900E7D164 /* MediaDate.swift */; };
+		F7A1C1142F5A000900E7D164 /* Updater.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C1132F5A000900E7D164 /* Updater.swift */; };
+		F7A1C1122F5A000900E7D164 /* UpdateEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C1112F5A000900E7D164 /* UpdateEngine.swift */; };
 		F73865E62C37C1AA00837FE4 /* DrawingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73865E52C37C1AA00837FE4 /* DrawingView.swift */; };
 		F73865E82C37C26C00837FE4 /* FFmpegKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73865E72C37C26C00837FE4 /* FFmpegKit.swift */; };
 		F74636372C4F43AE0086E920 /* AdvancedSettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F74636352C4F43AE0086E920 /* AdvancedSettingsViewController.swift */; };
@@ -156,6 +158,8 @@
 		F7A1C00B2F5A000600E7D164 /* DetailListFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailListFormat.swift; sourceTree = "<group>"; };
 		F7A1C1032F5A000900E7D164 /* SharedCopy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedCopy.swift; sourceTree = "<group>"; };
 		F7A1C1012F5A000900E7D164 /* MediaDate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaDate.swift; sourceTree = "<group>"; };
+		F7A1C1132F5A000900E7D164 /* Updater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Updater.swift; sourceTree = "<group>"; };
+		F7A1C1112F5A000900E7D164 /* UpdateEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateEngine.swift; sourceTree = "<group>"; };
 		F73865E52C37C1AA00837FE4 /* DrawingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawingView.swift; sourceTree = "<group>"; };
 		F73865E72C37C26C00837FE4 /* FFmpegKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FFmpegKit.swift; sourceTree = "<group>"; };
 		F74636352C4F43AE0086E920 /* AdvancedSettingsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AdvancedSettingsViewController.swift; sourceTree = "<group>"; };
@@ -256,6 +260,8 @@
 				F7A1C00B2F5A000600E7D164 /* DetailListFormat.swift */,
 				F7A1C1032F5A000900E7D164 /* SharedCopy.swift */,
 				F7A1C1012F5A000900E7D164 /* MediaDate.swift */,
+				F7A1C1132F5A000900E7D164 /* Updater.swift */,
+				F7A1C1112F5A000900E7D164 /* UpdateEngine.swift */,
 				F76E2EFD2C3B765C0031B0B4 /* Log.swift */,
 				F73865DA2C37BC1500837FE4 /* RefCode.swift */,
 				F7AAA8BC2D9BD1ED007CE330 /* VideoProcess.swift */,
@@ -558,6 +564,8 @@
 				F7A1C00C2F5A000600E7D164 /* DetailListFormat.swift in Sources */,
 				F7A1C1042F5A000900E7D164 /* SharedCopy.swift in Sources */,
 				F7A1C1022F5A000900E7D164 /* MediaDate.swift in Sources */,
+				F7A1C1142F5A000900E7D164 /* Updater.swift in Sources */,
+				F7A1C1122F5A000900E7D164 /* UpdateEngine.swift in Sources */,
 				F74D55562F0E487C00C9AB85 /* RightMouseGesture.swift in Sources */,
 				F71DCEB92BD425D6006E5B1E /* CustomOutlineViewManager.swift in Sources */,
 				F7DECD6D2D00939300ECC099 /* CustomEffectView.swift in Sources */,

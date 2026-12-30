@@ -292,6 +292,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenuItemVa
             _ = createNewWindow()
         }
 
+        Updater.shared.addMenuItem()
+
 //        DispatchQueue.global(qos: .userInitiated).async {
 //            Thread.sleep(forTimeInterval: 8)
 //            FFmpegKitWrapper.shared.loadFFmpegKitIfNeeded()
