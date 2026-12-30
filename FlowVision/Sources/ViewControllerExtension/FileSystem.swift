@@ -1125,10 +1125,6 @@ extension ViewController {
             stopAutoScroll()
         }
         
-        // 停止自动播放
-        // Stop auto-play
-        stopAutoPlay()
-        
         // 关闭搜索窗口
         // Close search window
         // closeSearchOverlay()

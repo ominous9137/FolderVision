@@ -50,10 +50,6 @@ extension ViewController {
         // Continue auto-scroll
         isAutoScrollPaused = false
         
-        // 停止自动播放
-        // Stop auto-play
-        stopAutoPlay()
-        
         // 隐藏首次使用提示
         // Hide first-time use hint
         coreAreaView.hideInfo()

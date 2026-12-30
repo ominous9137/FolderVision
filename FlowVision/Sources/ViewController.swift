@@ -432,16 +432,6 @@ class ViewController: NSViewController, NSSplitViewDelegate, NSSearchFieldDelega
     var scrollSpeed: CGFloat = 1.0
     var isAutoScrollPaused: Bool = false
     
-    // 定时器，用于控制自动播放的节奏
-    // Timer for controlling auto-play rhythm
-    var autoPlayTimer: Timer?
-    // 播放间隔，初始设置为0，用户输入后更新
-    // Play interval, initially set to 0, updated after user input
-    var autoPlayInterval: TimeInterval = 0
-    // 自动播放是否正在进行的标志
-    // Flag indicating whether auto-play is in progress
-    var isAutoPlaying: Bool = false
-    
     var searchField: NSSearchField?
     var searchOverlay: SearchOverlayView?
     
@@ -985,8 +975,6 @@ class ViewController: NSViewController, NSSplitViewDelegate, NSSearchFieldDelega
         largeImageRefitWorkItem = nil
         folderMonitorTimer?.invalidate()
         folderMonitorTimer = nil
-        autoPlayTimer?.invalidate()
-        autoPlayTimer = nil
         autoScrollTimer?.invalidate()
         autoScrollTimer = nil
         
