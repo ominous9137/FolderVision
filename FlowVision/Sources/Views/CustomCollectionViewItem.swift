@@ -1201,7 +1201,7 @@ class CustomCollectionViewItem: NSCollectionViewItem {
                 
                 // 空格键预览应用自身无法显示的文件
                 // The space bar previews files the app does not show itself
-                let isPreviewed = collectionView?.indexPath(for: self).map { viewController.shouldQuickLook($0) } ?? false
+                let isPreviewed = collectionView.indexPath(for: self).map { viewController.shouldQuickLook($0) } ?? false
                 
                 if selectedCount == 1 {
                     let actionItemOpen = menu.addItem(withTitle: NSLocalizedString("Open", comment: "打开"), action: #selector(actOpen), keyEquivalent: isPreviewed ? "" : " ")
