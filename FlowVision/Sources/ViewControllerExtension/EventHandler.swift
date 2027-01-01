@@ -157,9 +157,13 @@ extension ViewController {
     }
     
     func toggleIsShowAllTypeFile(){
-        publicVar.isShowAllTypeFile.toggle()
+        // “仅照片”或“仅视频”优先于此设置，因此先取消
+        // "Photos Only" and "Videos Only" take precedence over this setting, so they end here
+        publicVar.isShowAllTypeFile = publicVar.shownFiles != .all
+        publicVar.mediaFilter = .all
         UserDefaults.standard.set(publicVar.isShowAllTypeFile, forKey: "isShowAllTypeFile")
         publicVar.setFileExtensions()
+        publicVar.updateToolbar()
         var showText = NSLocalizedString("Not Show All Types of Files", comment: "不显示所有类型文件")
         if publicVar.isShowAllTypeFile {
             showText = NSLocalizedString("Show All Types of Files", comment: "显示所有类型文件")

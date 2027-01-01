@@ -87,6 +87,43 @@ extension ViewController {
         return false
     }
 
+    // 用方向键把选择移到最近的项目
+    // Move the selection to the closest item in the direction of an arrow key
+    func moveSelection(_ specialKey: NSEvent.SpecialKey) {
+        guard let collectionView = collectionView, let scrollView = collectionView.enclosingScrollView,
+              !collectionView.selectionIndexPaths.isEmpty else { return }
+        let sortedIndexPaths = collectionView.selectionIndexPaths.sorted()
+        var currentIndexPath = sortedIndexPaths.first!
+        if specialKey == .rightArrow || specialKey == .downArrow {
+            currentIndexPath = sortedIndexPaths.last!
+        }
+
+        // 存储当前滚动位置，因为findClosestItem期间会多次滚动
+        // Store current scroll position, as findClosestItem will scroll multiple times
+        let savedContentOffset = scrollView.contentView.bounds.origin
+
+        var newIndexPath: IndexPath?
+        newIndexPath = findClosestItem(currentIndexPath: currentIndexPath, direction: specialKey)
+
+        // 还原滚动位置
+        // Restore scroll position
+        scrollView.contentView.setBoundsOrigin(savedContentOffset)
+        scrollView.reflectScrolledClipView(scrollView.contentView)
+
+        if let newIndexPath = newIndexPath {
+            if !(isCommandKeyPressed() || isShiftKeyPressed()) {
+                collectionView.deselectAll(nil)
+            }
+            if let toSelect = collectionView.delegate?.collectionView?(collectionView, shouldSelectItemsAt: [newIndexPath]) {
+                collectionView.scrollToItems(at: [newIndexPath], scrollPosition: .nearestHorizontalEdge)
+                // collectionView.reloadData()
+                collectionView.selectItems(at: toSelect, scrollPosition: [])
+                collectionView.delegate?.collectionView?(collectionView, didSelectItemsAt: toSelect)
+                setLoadThumbPriority(ifNeedVisable: true)
+            }
+        }
+    }
+
     func KeyShortcutManager (event: NSEvent) -> NSEvent?
     {
         // 分屏时，键盘事件只交给活动窗格，否则同一按键会被每个窗格各处理一次
@@ -679,7 +716,11 @@ extension ViewController {
                 }else{
                     if let indexPath = collectionView.selectionIndexPaths.min() {
                         if publicVar.isCollectionViewFirstResponder{
-                            openLargeImage(indexPath)
+                            if isQuickLookOpen || shouldQuickLook(indexPath) {
+                                if !event.isARepeat { toggleQuickLook() }
+                            } else {
+                                openLargeImage(indexPath)
+                            }
                             return nil
                         }
                     }
@@ -924,42 +965,13 @@ extension ViewController {
                     // If focus is in CollectionView
                     if publicVar.isCollectionViewFirstResponder{
                         if let collectionView = collectionView,
-                           let scrollView = collectionView.enclosingScrollView,
+                           collectionView.enclosingScrollView != nil,
                            // 有选中项
                            // Has selected items
                             !collectionView.selectionIndexPaths.isEmpty
                         {
                             if specialKey == .leftArrow || specialKey == .rightArrow || specialKey == .upArrow || specialKey == .downArrow {
-                                let sortedIndexPaths = collectionView.selectionIndexPaths.sorted()
-                                var currentIndexPath = sortedIndexPaths.first!
-                                if specialKey == .rightArrow || specialKey == .downArrow {
-                                    currentIndexPath = sortedIndexPaths.last!
-                                }
-                                
-                                // 存储当前滚动位置，因为findClosestItem期间会多次滚动
-                                // Store current scroll position, as findClosestItem will scroll multiple times
-                                let savedContentOffset = scrollView.contentView.bounds.origin
-                                
-                                var newIndexPath: IndexPath?
-                                newIndexPath = findClosestItem(currentIndexPath: currentIndexPath, direction: specialKey)
-                                
-                                // 还原滚动位置
-                                // Restore scroll position
-                                scrollView.contentView.setBoundsOrigin(savedContentOffset)
-                                scrollView.reflectScrolledClipView(scrollView.contentView)
-                                
-                                if let newIndexPath = newIndexPath {
-                                    if !(isCommandKeyPressed() || isShiftKeyPressed()) {
-                                        collectionView.deselectAll(nil)
-                                    }
-                                    if let toSelect = collectionView.delegate?.collectionView?(collectionView, shouldSelectItemsAt: [newIndexPath]) {
-                                        collectionView.scrollToItems(at: [newIndexPath], scrollPosition: .nearestHorizontalEdge)
-                                        // collectionView.reloadData()
-                                        collectionView.selectItems(at: toSelect, scrollPosition: [])
-                                        collectionView.delegate?.collectionView?(collectionView, didSelectItemsAt: toSelect)
-                                        setLoadThumbPriority(ifNeedVisable: true)
-                                    }
-                                }
+                                moveSelection(specialKey)
                             }
                             
                             // 无选中项

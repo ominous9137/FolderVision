@@ -52,6 +52,23 @@
         }
       }
     },
+    "%d not shown" : {
+      "comment" : "%d 个未显示",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d not shown"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d niet getoond"
+          }
+        }
+      }
+    },
     "(Multiselect)" : {
       "comment" : "(多选)",
       "localizations" : {
@@ -1905,6 +1922,23 @@
         }
       }
     },
+    "All Files" : {
+      "comment" : "所有文件",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All Files"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle bestanden"
+          }
+        }
+      }
+    },
     "All files have their old name again." : {
       "comment" : "所有文件均已恢复原名",
       "localizations" : {
@@ -3073,6 +3107,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verhouding"
+          }
+        }
+      }
+    },
+    "at least %d" : {
+      "comment" : "至少 %d",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "at least %d"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "minstens %d"
           }
         }
       }
@@ -8943,6 +8994,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "刪除"
+          }
+        }
+      }
+    },
+    "delete-folder-contents" : {
+      "comment" : "删除前说明文件夹内容",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Files in the selected folders: %1$@, of which not a photo or video: %2$@."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bestanden in de geselecteerde mappen: %1$@, waarvan geen foto of video: %2$@."
           }
         }
       }
@@ -16924,6 +16992,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "資料夾路徑"
+          }
+        }
+      }
+    },
+    "folder-not-shown" : {
+      "comment" : "因筛选而未显示的文件数",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This folder is not empty.\nFiles not shown because of the filter: %d\n\nChoose “All Files” in the filter button to see them."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze map is niet leeg.\nBestanden die door de filter niet getoond worden: %d\n\nKies ‘Alle bestanden’ in de filterknop om ze te zien."
           }
         }
       }
@@ -28861,6 +28946,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "二維碼辨識結果"
+          }
+        }
+      }
+    },
+    "Quick Look" : {
+      "comment" : "快速查看",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick Look"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snelle weergave"
           }
         }
       }

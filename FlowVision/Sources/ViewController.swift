@@ -126,6 +126,12 @@ class CustomProfile: Codable {
     }
 }
 
+// 实际显示哪些文件，即筛选按钮中的选项
+// Which files are really shown, the choices in the filter button
+enum ShownFiles: Int {
+    case all, media, photos, videos
+}
+
 // 临时只显示照片或视频，优先于"显示图像/视频文件"设置
 // Temporarily show only photos or videos; takes precedence over the "Show Image/Video Files" settings
 enum MediaFilter: Int {
@@ -143,7 +149,7 @@ class PublicVar{
     var isRecursiveMode = false
     var isRecursiveContainFolder = false
     var isShowHiddenFile = false
-    var isShowAllTypeFile = false
+    var isShowAllTypeFile = true
     var isShowImageFile = true
     var isShowRawFile = true
     var isShowVideoFile = true
@@ -253,9 +259,15 @@ class PublicVar{
 
     // 实际显示的类型：在“显示”菜单中隐藏的视频或图像也计算在内
     // What is really shown: videos or images hidden in the View menu count as well
-    var shownMedia: MediaFilter {
-        guard mediaFilter == .all, !isShowAllTypeFile, isShowImageFile != isShowVideoFile else { return mediaFilter }
-        return isShowImageFile ? .photos : .videos
+    var shownFiles: ShownFiles {
+        switch mediaFilter {
+        case .photos: return .photos
+        case .videos: return .videos
+        case .all:
+            if isShowAllTypeFile { return .all }
+            if isShowImageFile == isShowVideoFile { return .media }
+            return isShowImageFile ? .photos : .videos
+        }
     }
 
     func setFileExtensions(){
@@ -322,6 +334,10 @@ class ViewController: NSViewController, NSSplitViewDelegate, NSSearchFieldDelega
     var dirTreeRoot = ""
     
     var publicVar = PublicVar()
+    
+    // 快速查看面板中的文件
+    // Files in the Quick Look panel
+    var quickLookURLs = [URL]()
     
     var recalcLayoutTimes = 0
     var startTime = DispatchTime(uptimeNanoseconds: 0)
@@ -590,6 +606,13 @@ class ViewController: NSViewController, NSSplitViewDelegate, NSSearchFieldDelega
         }
         if let isShowRawFile = UserDefaults.standard.value(forKey: "isShowRawFile") as? Bool {
             publicVar.isShowRawFile = isShowRawFile
+        }
+        // 默认显示所有文件，否则只含其他文件的文件夹看起来是空的；旧版本保存的值只覆盖一次
+        // All files are shown by default, otherwise a folder with only other files looks empty.
+        // A choice stored by an earlier version is replaced once
+        if !UserDefaults.standard.bool(forKey: "isShowAllTypeFileDefaultApplied") {
+            UserDefaults.standard.set(true, forKey: "isShowAllTypeFileDefaultApplied")
+            UserDefaults.standard.set(true, forKey: "isShowAllTypeFile")
         }
         if let isShowAllTypeFile = UserDefaults.standard.value(forKey: "isShowAllTypeFile") as? Bool {
             publicVar.isShowAllTypeFile = isShowAllTypeFile
@@ -1247,10 +1270,11 @@ class ViewController: NSViewController, NSSplitViewDelegate, NSSearchFieldDelega
         let videoCount=fileDB.db[SortKeyDir(curFolder)]?.videoCount ?? 0
         let otherCount=(fileDB.db[SortKeyDir(curFolder)]?.fileCount ?? 0) - imageCount - videoCount
         let folderCount=(fileDB.db[SortKeyDir(curFolder)]?.folderCount ?? 0)
+        let notShownCount=fileDB.db[SortKeyDir(curFolder)]?.notShownCount ?? 0
         fileDB.unlock()
 
         var statisticInfo = ""
-        if folderCount+imageCount+videoCount+otherCount > 0 {
+        if folderCount+imageCount+videoCount+otherCount+notShownCount > 0 {
             statisticInfo += String(format: "(")
             if folderCount != 0 {
                 if folderCount == 1 {
@@ -1279,6 +1303,9 @@ class ViewController: NSViewController, NSSplitViewDelegate, NSSearchFieldDelega
                 }else{
                     statisticInfo += String(format: "%d %@ ", otherCount, NSLocalizedString("Others", comment: "其它"))
                 }
+            }
+            if notShownCount != 0 {
+                statisticInfo += String(format: NSLocalizedString("%d not shown", comment: "%d 个未显示"), notShownCount)
             }
             statisticInfo=statisticInfo.trimmingCharacters(in: .whitespaces)
             //                if folderCount == 0 && imageCount == 0 && videoCount == 0 && otherCount == 0 {

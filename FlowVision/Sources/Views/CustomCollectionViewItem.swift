@@ -1199,9 +1199,18 @@ class CustomCollectionViewItem: NSCollectionViewItem {
                     menu.addItem(NSMenuItem.separator())
                 }
                 
+                // 空格键预览应用自身无法显示的文件
+                // The space bar previews files the app does not show itself
+                let isPreviewed = collectionView.indexPath(for: self).map { viewController.shouldQuickLook($0) } ?? false
+                
                 if selectedCount == 1 {
-                    let actionItemOpen = menu.addItem(withTitle: NSLocalizedString("Open", comment: "打开"), action: #selector(actOpen), keyEquivalent: " ")
+                    let actionItemOpen = menu.addItem(withTitle: NSLocalizedString("Open", comment: "打开"), action: #selector(actOpen), keyEquivalent: isPreviewed ? "" : " ")
                     actionItemOpen.keyEquivalentModifierMask = []
+                }
+
+                if file.type != .folder {
+                    let actionItemQuickLook = menu.addItem(withTitle: NSLocalizedString("Quick Look", comment: "快速查看"), action: #selector(actQuickLook), keyEquivalent: isPreviewed ? " " : "")
+                    actionItemQuickLook.keyEquivalentModifierMask = []
                 }
                 
                 if (true || selectedCount > 1 || file.type == .folder || file.type == .image || (file.type == .video && globalVar.useInternalPlayer && globalVar.HandledNativeSupportedVideoExtensions.contains(file.ext.lowercased()))) {
@@ -1384,6 +1393,11 @@ class CustomCollectionViewItem: NSCollectionViewItem {
            let indexPath=collectionView.indexPath(for: self){
             getViewController(collectionView)?.openLargeImageFromIndexPath(indexPath)
         }
+    }
+    
+    @objc func actQuickLook() {
+        guard let viewController = getViewController(collectionView), !viewController.isQuickLookOpen else { return }
+        viewController.toggleQuickLook()
     }
     
     @objc func actOpenInNewTab() {
