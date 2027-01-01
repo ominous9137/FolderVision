@@ -944,6 +944,20 @@ extension ViewController {
         }
     }
     
+    // 所选文件夹的内容说明；没有文件夹或文件夹确实为空时返回nil
+    // What the selected folders contain; nil without folders or when they are really empty
+    private func folderContentsText(_ urls: [URL]) -> String? {
+        let media = Set(globalVar.HandledImageAndRawExtensions + globalVar.HandledVideoExtensions)
+        let contents = FolderContents.count(in: urls) { url in
+            media.contains(url.pathExtension.lowercased()) && isNotFalseTsVideoFile(url)
+        }
+        guard !contents.isKnownEmpty else { return nil }
+        func text(_ number: Int) -> String {
+            return contents.isComplete ? "\(number)" : String(format: NSLocalizedString("at least %d", comment: "至少 %d"), number)
+        }
+        return String(format: NSLocalizedString("delete-folder-contents", comment: "删除前说明文件夹内容"), text(contents.files), text(contents.otherFiles))
+    }
+
     func handleDelete(fileUrls: [URL] = [], isShowPrompt: Bool = true) -> Bool {
         var urls = fileUrls
         if urls.count == 0 {
@@ -972,6 +986,12 @@ extension ViewController {
                 alert.informativeText = NSLocalizedString("ask-to-delete-nopermission", comment: "你确定要将所选项目移动到废纸篓吗？\n\nFlowVision 尚未获得控制 Finder 所需的“自动化”权限。如果继续，FlowVision 只能调用 macOS 的系统 API 来移动这些项目。该 API 不会保留项目的原位置信息。\n\n因此，在废纸篓中右键点按这些项目时，菜单中不会出现“放回原处”选项。")
             }
         }
+        // 文件夹里有内容时说明内容，并且总是先询问
+        // Tell what is inside a folder, and always ask first when there is something
+        let contentsText = folderContentsText(urls)
+        if let contentsText = contentsText {
+            alert.informativeText = contentsText + "\n\n" + alert.informativeText
+        }
         alert.alertStyle = .warning
         alert.addButton(withTitle: NSLocalizedString("Delete", comment: "删除"))
         alert.addButton(withTitle: NSLocalizedString("Cancel", comment: "取消"))
@@ -980,7 +1000,7 @@ extension ViewController {
         alert.icon = NSImage(named: NSImage.cautionName)
 
         var response: NSApplication.ModalResponse = .alertFirstButtonReturn
-        if isShowPrompt || isShiftPressed || !ifHasPermission || hasExternalVolume {
+        if isShowPrompt || contentsText != nil || isShiftPressed || !ifHasPermission || hasExternalVolume {
             response = alert.runModal()
         }
 

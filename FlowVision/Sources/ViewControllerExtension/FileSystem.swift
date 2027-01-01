@@ -395,6 +395,7 @@ extension ViewController {
         var videoCount=0
         var imageCount=0
         var searchCount=0
+        var notShownCount=0
         var fileContents = contents.filter { url in
             guard let isDirectoryResourceValue = try? url.resourceValues(forKeys: [.isDirectoryKey]), let isDirectory = isDirectoryResourceValue.isDirectory else {
                 return false
@@ -424,6 +425,8 @@ extension ViewController {
             let isNotFalseTsVideoFile = isNotFalseTsVideoFile(file, cloudScan: cloudScan)
             if (publicVar.isShowAllTypeFile && publicVar.mediaFilter == .all) || (publicVar.HandledFileExtensions.contains(effectiveExt) && isNotFalseTsVideoFile) {
                 filesUrlInFolder.append(file)
+            } else {
+                notShownCount+=1
             }
             // 不将替身文件统计为图像或视频
             // Do not count alias files as images or videos
@@ -453,6 +456,7 @@ extension ViewController {
                 fileContents.removeAll()
                 subFolders.removeAll()
                 filesUrlInFolder.removeAll()
+                notShownCount = 0
             }
         }
         
@@ -480,6 +484,7 @@ extension ViewController {
             fileDB.db[SortKeyDir(folderURL.absoluteString)]!.searchCount=searchCount
             fileDB.db[SortKeyDir(folderURL.absoluteString)]!.imageCount=imageCount
             fileDB.db[SortKeyDir(folderURL.absoluteString)]!.videoCount=videoCount
+            fileDB.db[SortKeyDir(folderURL.absoluteString)]!.notShownCount=notShownCount
         }
         fileDB.db[SortKeyDir(folderURL.absoluteString)]!.isMemClearedToAvoidRemainingTask=false
         let lastIsRecursiveMode=fileDB.db[SortKeyDir(folderURL.absoluteString)]!.isRecursiveMode
@@ -906,6 +911,10 @@ extension ViewController {
                     } else if !path.hasPrefix("file:///VirtualFinderTagsFolder") {
                         collectionView.showFolderInfo(NSLocalizedString("Directory does not exist", comment: "目录不存在"))
                     }
+                } else if dirModel.notShownCount > 0 {
+                    // 有文件但都被筛选掉时，不能看起来像空文件夹
+                    // A folder whose files are all filtered out must not look empty
+                    collectionView.showFolderInfo(String(format: NSLocalizedString("folder-not-shown", comment: "因筛选而未显示的文件数"), dirModel.notShownCount))
                 }
                 
                 while snapshotQueue.count > 0{

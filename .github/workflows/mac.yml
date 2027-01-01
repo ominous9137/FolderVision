@@ -75,6 +75,7 @@ jobs:
           python3 Tests/run_shared_copy_regression.py
           python3 Tests/run_update_regression.py
           python3 Tests/run_slideshow_regression.py
+          python3 Tests/run_folder_contents_regression.py
 
       # The updater in the app compares this version with the latest release
       - name: Set the version

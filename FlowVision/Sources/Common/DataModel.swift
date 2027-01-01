@@ -564,6 +564,9 @@ class DirModel {
     var searchCount: Int = 0
     var imageCount: Int = 0
     var videoCount: Int = 0
+    // 因类型筛选而未显示的文件数
+    // Files left out because of their type
+    var notShownCount: Int = 0
     var isMemClearedToAvoidRemainingTask: Bool = false
     var keepScrollPos: Bool = false
     var isRecursiveMode: Bool = false

@@ -168,25 +168,31 @@ extension ViewController {
         refreshCollectionView(needLoadThumbPriority: true)
     }
 
-    // 仅照片或仅视频
-    // Photos only or videos only
-    func setMediaFilter(_ filter: MediaFilter) {
-        guard publicVar.mediaFilter != filter || publicVar.shownMedia != filter else { return }
-        publicVar.mediaFilter = filter
-        if filter == .all { showPhotosAndVideos() }
-        publicVar.setFileExtensions()
+    // 所有文件、照片和视频、仅照片或仅视频
+    // All files, photos and videos, photos only or videos only
+    func setShownFiles(_ shown: ShownFiles) {
+        guard publicVar.shownFiles != shown else { return }
+        applyShownFiles(shown)
         publicVar.updateToolbar()
         refreshCollectionView(needLoadThumbPriority: true)
     }
 
-    // “照片和视频”必须两者都显示，即使之前在“显示”菜单中隐藏了其中一种
-    // "Photos and Videos" has to show both, also when one of them was hidden in the View menu before
-    private func showPhotosAndVideos() {
-        guard publicVar.shownMedia != .all else { return }
-        publicVar.isShowImageFile = true
-        publicVar.isShowVideoFile = true
-        UserDefaults.standard.set(true, forKey: "isShowImageFile")
-        UserDefaults.standard.set(true, forKey: "isShowVideoFile")
+    private func applyShownFiles(_ shown: ShownFiles) {
+        switch shown {
+        case .all, .media:
+            publicVar.mediaFilter = .all
+            publicVar.isShowAllTypeFile = shown == .all
+            UserDefaults.standard.set(publicVar.isShowAllTypeFile, forKey: "isShowAllTypeFile")
+            // 必须两者都显示，即使之前在“显示”菜单中隐藏了其中一种
+            // Both have to be shown, also when one of them was hidden in the View menu before
+            publicVar.isShowImageFile = true
+            publicVar.isShowVideoFile = true
+            UserDefaults.standard.set(true, forKey: "isShowImageFile")
+            UserDefaults.standard.set(true, forKey: "isShowVideoFile")
+        case .photos: publicVar.mediaFilter = .photos
+        case .videos: publicVar.mediaFilter = .videos
+        }
+        publicVar.setFileExtensions()
     }
 
     // 当前评级筛选对应的最低星级；其它组合返回nil
@@ -207,9 +213,7 @@ extension ViewController {
     }
 
     func clearAllMediaFilters() {
-        publicVar.mediaFilter = .all
-        showPhotosAndVideos()
-        publicVar.setFileExtensions()
+        applyShownFiles(.all)
         publicVar.dateFilter = nil
         endRecursiveForDate()
         handleClearTagsAndRatingFilter()

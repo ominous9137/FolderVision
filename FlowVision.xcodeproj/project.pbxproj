@@ -31,6 +31,7 @@
 		F73865E42C37C11B00837FE4 /* ImageProcess.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73865E32C37C11B00837FE4 /* ImageProcess.swift */; };
 		F7A1C0062F5A000300E7D164 /* BatchRenameEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C0052F5A000300E7D164 /* BatchRenameEngine.swift */; };
 		F7A1C00C2F5A000600E7D164 /* DetailListFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C00B2F5A000600E7D164 /* DetailListFormat.swift */; };
+		F7A1C11B2F5A000A00E7D164 /* FolderContents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C11A2F5A000A00E7D164 /* FolderContents.swift */; };
 		F7A1C1042F5A000900E7D164 /* SharedCopy.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C1032F5A000900E7D164 /* SharedCopy.swift */; };
 		F7A1C1022F5A000900E7D164 /* MediaDate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C1012F5A000900E7D164 /* MediaDate.swift */; };
 		F7A1C1142F5A000900E7D164 /* Updater.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C1132F5A000900E7D164 /* Updater.swift */; };
@@ -99,6 +100,7 @@
 		F7FED5F32F7D0B1100E35164 /* Tagging.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7FED5F22F7D0B0E00E35164 /* Tagging.swift */; };
 		F7A1C1082F5A000900E7D164 /* DateFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C1072F5A000900E7D164 /* DateFilter.swift */; };
 		F7A1C1182F5A000900E7D164 /* Slideshow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C1172F5A000900E7D164 /* Slideshow.swift */; };
+		F7A1C11D2F5A000A00E7D164 /* QuickLook.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C11C2F5A000A00E7D164 /* QuickLook.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -159,6 +161,7 @@
 		F73865E32C37C11B00837FE4 /* ImageProcess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageProcess.swift; sourceTree = "<group>"; };
 		F7A1C0052F5A000300E7D164 /* BatchRenameEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatchRenameEngine.swift; sourceTree = "<group>"; };
 		F7A1C00B2F5A000600E7D164 /* DetailListFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailListFormat.swift; sourceTree = "<group>"; };
+		F7A1C11A2F5A000A00E7D164 /* FolderContents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderContents.swift; sourceTree = "<group>"; };
 		F7A1C1032F5A000900E7D164 /* SharedCopy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedCopy.swift; sourceTree = "<group>"; };
 		F7A1C1012F5A000900E7D164 /* MediaDate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaDate.swift; sourceTree = "<group>"; };
 		F7A1C1132F5A000900E7D164 /* Updater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Updater.swift; sourceTree = "<group>"; };
@@ -233,6 +236,7 @@
 		F7FED5F22F7D0B0E00E35164 /* Tagging.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tagging.swift; sourceTree = "<group>"; };
 		F7A1C1072F5A000900E7D164 /* DateFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateFilter.swift; sourceTree = "<group>"; };
 		F7A1C1172F5A000900E7D164 /* Slideshow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Slideshow.swift; sourceTree = "<group>"; };
+		F7A1C11C2F5A000A00E7D164 /* QuickLook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickLook.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -262,6 +266,7 @@
 				F73865E32C37C11B00837FE4 /* ImageProcess.swift */,
 				F7A1C0052F5A000300E7D164 /* BatchRenameEngine.swift */,
 				F7A1C00B2F5A000600E7D164 /* DetailListFormat.swift */,
+				F7A1C11A2F5A000A00E7D164 /* FolderContents.swift */,
 				F7A1C1032F5A000900E7D164 /* SharedCopy.swift */,
 				F7A1C1012F5A000900E7D164 /* MediaDate.swift */,
 				F7A1C1132F5A000900E7D164 /* Updater.swift */,
@@ -368,6 +373,7 @@
 				F7FED5F22F7D0B0E00E35164 /* Tagging.swift */,
 				F7A1C1072F5A000900E7D164 /* DateFilter.swift */,
 				F7A1C1172F5A000900E7D164 /* Slideshow.swift */,
+				F7A1C11C2F5A000A00E7D164 /* QuickLook.swift */,
 				F74D554D2F0E459600C9AB85 /* WindowManagement.swift */,
 			);
 			path = ViewControllerExtension;
@@ -544,6 +550,7 @@
 				F7FED5F32F7D0B1100E35164 /* Tagging.swift in Sources */,
 				F7A1C1082F5A000900E7D164 /* DateFilter.swift in Sources */,
 				F7A1C1182F5A000900E7D164 /* Slideshow.swift in Sources */,
+				F7A1C11D2F5A000A00E7D164 /* QuickLook.swift in Sources */,
 				F74D55542F0E47D700C9AB85 /* MemoryManagement.swift in Sources */,
 				F76F6A652F5B15B700D798DC /* ProgressBar.swift in Sources */,
 				F7AAA8BD2D9BD1F2007CE330 /* VideoProcess.swift in Sources */,
@@ -570,6 +577,7 @@
 				F73865E42C37C11B00837FE4 /* ImageProcess.swift in Sources */,
 				F7A1C0062F5A000300E7D164 /* BatchRenameEngine.swift in Sources */,
 				F7A1C00C2F5A000600E7D164 /* DetailListFormat.swift in Sources */,
+				F7A1C11B2F5A000A00E7D164 /* FolderContents.swift in Sources */,
 				F7A1C1042F5A000900E7D164 /* SharedCopy.swift in Sources */,
 				F7A1C1022F5A000900E7D164 /* MediaDate.swift in Sources */,
 				F7A1C1142F5A000900E7D164 /* Updater.swift in Sources */,

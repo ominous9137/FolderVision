@@ -960,6 +960,29 @@ func getFileTypeIcon(url: URL) -> NSImage {
     return NSWorkspace.shared.icon(forFile: url.path)
 }
 
+// 没有照片或视频但有其他内容的文件夹，取第一个文件（否则子文件夹）的图标
+// For a folder without photos or videos but with other contents: the icon of the first file, or else subfolder
+private func getFolderContentIcon(in url: URL, cloudScan: ICloudScanContext) -> NSImage? {
+    guard !globalVar.thumbnailExcludeList.contains(url.path), !cloudScan.shouldSkipContentRead(at: url),
+          let contents = try? FileManager.default.contentsOfDirectory(at: url, includingPropertiesForKeys: [.isDirectoryKey], options: [.skipsHiddenFiles]) else { return nil }
+    let sorted = contents.sorted { $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending }
+    guard let first = sorted.first(where: { (try? $0.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory != true }) ?? sorted.first else { return nil }
+    return NSWorkspace.shared.icon(forFile: first.path)
+}
+
+// 在文件夹图标上绘制内容图标，以区别于空文件夹
+// Draws the icon of the contents on the folder, so it differs from an empty folder
+private func createFolderImage(with icon: NSImage) -> NSImage? {
+    guard let folder = NSImage(named: NSImage.folderName), isDrawableImageSize(icon.size) else { return NSImage(named: NSImage.folderName) }
+    let size = NSSize(width: 512, height: 512)
+    let result = NSImage(size: size)
+    result.lockFocus()
+    folder.draw(in: NSRect(origin: .zero, size: size))
+    icon.draw(in: NSRect(x: 136, y: 110, width: 240, height: 240))
+    result.unlockFocus()
+    return result
+}
+
 func getImageThumb(url: URL, size oriSize: NSSize? = nil, refSize: NSSize? = nil, isPreferInternalThumb: Bool = false, cloudScan: ICloudScanContext? = nil) -> NSImage? {
     
     // 目录预览中选中的图片在解码前再检查；普通文件仍复用列表模型的判断。
@@ -1006,6 +1029,8 @@ func getImageThumb(url: URL, size oriSize: NSSize? = nil, refSize: NSSize? = nil
                 let finalImg=createCompositeImage(background: NSImage(named: NSImage.folderName)!, images: imgs, isVideos: isVideos)
                 return finalImg
             }
+        } else if folderSearchDepth > 0, let icon = getFolderContentIcon(in: url, cloudScan: cloudScan) {
+            return createFolderImage(with: icon)
         }
         return NSImage(named: NSImage.folderName)
 

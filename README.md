@@ -6,7 +6,9 @@ FolderVision is a modified version of [FlowVision](https://github.com/netdcy/Flo
  - Favorite root folders: right-click a folder, choose "Use as Favorite Root Folder", and the tree starts there. Switch between favorites at the top of the sidebar; each split pane keeps its own.
  - Batch rename: select several files and choose "Batch Rename…" to build names from dates, text, sequence numbers and metadata, with a preview, presets and undo.
  - Detail view: a list with columns that can be shown or hidden, such as duration, dimensions, resolution and aspect ratio.
- - Filter button in the toolbar: only photos, only videos, or only files with a minimum star rating, in one folder or including all subfolders.
+ - All files are shown, not only photos and videos. The space bar previews PDF, text, Office and other files with Quick Look. Files hidden by a filter are counted, so a folder never looks empty by mistake.
+ - Before a folder is deleted, the app tells how many files are inside.
+ - Filter button in the toolbar: all files, photos and videos, only photos, only videos, or only files with a minimum star rating, in one folder or including all subfolders.
  - Search by date in the same menu: a day, month, year or period, and "On This Day" for the same day in earlier years, subfolders included.
  - Share without personal data: before sharing you choose what to erase (location, date, camera, description, or everything). That happens in a copy, the original does not change.
  - Rate photos with the number keys: 1 to 5 sets the stars, 0 clears them, with or without Shift, also on AZERTY keyboards. The window size commands moved to Control+1 to 5.
